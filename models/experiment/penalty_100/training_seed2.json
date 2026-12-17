@@ -1,0 +1,37 @@
+{
+  "signature": {
+    "seed": 2,
+    "training": {
+      "episodes": 10000,
+      "alpha": 0.1,
+      "gamma": 0.99,
+      "epsilon": 1.0,
+      "min_epsilon": 0.05,
+      "epsilon_decay": 0.9995,
+      "outage_penalty": 100.0,
+      "moving_average_window": 100
+    },
+    "dataset_sha256": "2be7fde9e46f7ec24f6dc8b7117144a1ff53ad68d2fe6070eec6e1174aef59da",
+    "split_sha256": "e406d48e18b3742184c56ff04685f84cf7a2e0e3b191a162b106c315151c0b4e",
+    "physics": {
+      "capacity_kwh": 10.0,
+      "initial_kwh": 5.0,
+      "max_charge_kwh": 3.0,
+      "max_discharge_kwh": 3.0,
+      "efficiency": 0.9486832980505138,
+      "outage_penalty": 100.0
+    },
+    "state_sizes": [
+      24,
+      5,
+      3,
+      3,
+      2,
+      2
+    ],
+    "actions": 3
+  },
+  "completed_episodes": 10000,
+  "final_epsilon": 0.05,
+  "model_sha256": "7af2f118c927737ff0446e4a04610887797c5e4be044c8bb292fdcf983709369"
+}

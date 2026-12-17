@@ -1,0 +1,19 @@
+{
+  "settings": {
+    "episodes": 10000,
+    "alpha": 0.1,
+    "gamma": 0.99,
+    "epsilon": 1.0,
+    "min_epsilon": 0.05,
+    "epsilon_decay": 0.9995,
+    "outage_penalty": 50.0,
+    "moving_average_window": 100
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "dataset_sha256": "2be7fde9e46f7ec24f6dc8b7117144a1ff53ad68d2fe6070eec6e1174aef59da",
+  "split_sha256": "e406d48e18b3742184c56ff04685f84cf7a2e0e3b191a162b106c315151c0b4e"
+}

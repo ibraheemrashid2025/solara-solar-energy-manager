@@ -1,0 +1,42 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+smoke/
+.pytest_tmp*/
+
+# Node.js dashboard and local runtime state
+web/node_modules/
+web/.next/
+web/*.tsbuildinfo
+web/.env*
+!web/.env.example
+.npm-cache/
+*.log
+
+# Local capture, build and course scratch files
+tmp/
+.chart-data-*/
+/*.ipynb
+/*.zip
+.env
+.env.*
+!.env.example
+
+# Publish final teaching/demo artifacts, not intermediate render projects.
+output/*
+!output/pdf/
+output/pdf/*
+!output/pdf/Solar_RL_Study_Guide.pdf
+!output/pdf/Solara_Slide_Script_With_Arrows.pdf
+!output/pdf/Solara_Dashboard_Complete_Guide_Roman_Urdu.pdf
+!output/pdf/Solara_Dashboard_Guide_Preview.jpg
+!output/presentation/
+output/presentation/*
+!output/presentation/Solar_Energy_Project_Flowchart.pptx
+!output/presentation/System_Workflow.png
+!output/video/
+output/video/*
+!output/video/Solara_Animated_Promo_English.mp4
+!output/video/Solara_Animated_Promo_English.srt
+!output/video/Solara_Animated_Promo_English_Cover.jpg

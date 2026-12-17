@@ -1,0 +1,3 @@
+policy,test_days,seeds,mean_daily_cost_pkr,mean_daily_unmet_kwh,mean_final_battery_kwh,mean_total_reward,std_across_seeds_daily_cost_pkr,std_across_seeds_daily_unmet_kwh,std_across_seeds_final_battery_kwh,std_across_seeds_total_reward,mean_cost_savings_pct,std_across_seeds_cost_savings_pct
+baseline,65,0,370.8319351896151,0.2610746202699289,4.707909782775384,-396.939397216608,,,,,0.0,
+qlearning,65,3,276.09560892723044,0.19175060335684932,2.3965571572192093,-295.2706692629154,16.556058813219167,0.11739957398437001,0.2009105812019026,25.783001190611866,25.54697081683209,4.464572018252329

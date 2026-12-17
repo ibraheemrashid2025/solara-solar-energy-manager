@@ -1,0 +1,7 @@
+# Runtime for the Python service. The original requirements.txt also supports
+# the legacy dashboard, training, tests, and report-generation tools.
+numpy>=1.24,<3
+pandas>=2,<4
+gymnasium>=1,<2
+fastapi>=0.115,<1
+uvicorn>=0.30,<1

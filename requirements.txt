@@ -1,0 +1,10 @@
+numpy
+pandas
+gymnasium
+matplotlib
+pytest
+streamlit
+plotly
+reportlab
+mistune
+pymupdf
