@@ -1,11 +1,11 @@
-"""Build and verify the submission ZIP from explicit project content only."""
+"""Build and verify the project ZIP from explicit project content only."""
 
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ARCHIVE = ROOT / "Solar_Battery_Energy_Manager_Submission.zip"
+ARCHIVE = ROOT / "Solara_Project.zip"
 ROOT_FILES = ("README.md", "requirements.txt", "requirements-api.txt", "requirements-dev.txt", ".gitignore")
 ALLOWED = {
     "data": {".csv", ".json"},
@@ -16,10 +16,19 @@ ALLOWED = {
     "results": {".csv", ".json", ".png"},
     "dashboard": {".py"},
     "tests": {".py"},
-    "docs": {".md", ".pdf"},
+    "docs": {".md", ".png", ".jpg", ".mp4"},
     "scripts": {".py", ".mjs"},
 }
 FORBIDDEN_PARTS = {".venv", ".git", ".pytest_cache", "__pycache__", "smoke", "node_modules", ".next", ".npm-cache"}
+LOCAL_ONLY_FILES = {
+    "docs/VIVA_GUIDE.md", "docs/DEMO_SCRIPT.md",
+    "docs/SUBMISSION_CHECKLIST.md", "scripts/generate_pdfs.py",
+}
+
+
+def is_local_only(relative):
+    return relative.as_posix() in LOCAL_ONLY_FILES or relative.parts[:2] == ("docs", "pdf")
+
 
 
 def required_members():
@@ -33,9 +42,9 @@ def required_members():
         "results/results.csv", "results/experiment_results.csv",
         "results/learning_curves.png", "results/experiment_plot.png",
         "docs/PROJECT_REPORT.md", "docs/ARCHITECTURE.md",
-        "docs/VIVA_GUIDE.md", "docs/DEMO_SCRIPT.md",
-        "docs/SUBMISSION_CHECKLIST.md", "scripts/package_submission.py",
-        "scripts/generate_pdfs.py",
+        "scripts/package_submission.py",
+        "docs/assets/dashboard-overview.jpg", "docs/assets/system-workflow.png",
+        "docs/assets/solara-demo.mp4",
     }
     for seed in (0, 1, 2):
         names.add(f"models/qtable_seed{seed}.npy")
@@ -43,15 +52,6 @@ def required_members():
         names.add(f"results/train_history_seed{seed}.csv")
         for penalty in (100, 200):
             names.add(f"models/experiment/penalty_{penalty}/qtable_seed{seed}.npy")
-    for number, title in (
-        ("01", "Final_Project_Report"),
-        ("02", "System_Architecture"),
-        ("03", "Viva_Preparation_Guide"),
-        ("04", "Demo_Video_Script"),
-        ("05", "Submission_Checklist"),
-        ("06", "Project_Setup_and_User_Manual"),
-    ):
-        names.add(f"docs/pdf/{number}_{title}.pdf")
     return names
 
 
@@ -65,6 +65,8 @@ def select_files():
         for path in folder.rglob("*"):
             if path.is_file() and path.suffix.lower() in suffixes:
                 relative = path.relative_to(ROOT)
+                if is_local_only(relative):
+                    continue
                 if (any(part in FORBIDDEN_PARTS or part.startswith(".pytest_tmp")
                         for part in relative.parts)):
                     continue
@@ -74,7 +76,7 @@ def select_files():
     members = {path.relative_to(ROOT).as_posix(): path for path in selected}
     missing = sorted(required_members() - members.keys())
     if missing:
-        raise FileNotFoundError(f"Submission files missing: {missing}")
+        raise FileNotFoundError(f"Project files missing: {missing}")
     return dict(sorted(members.items()))
 
 
@@ -96,6 +98,8 @@ def main():
         if any(part in FORBIDDEN_PARTS or part.startswith(".pytest_tmp")
                for name in actual for part in Path(name).parts):
             raise ValueError("ZIP contains an excluded directory.")
+        if any(is_local_only(Path(name)) for name in actual):
+            raise ValueError("ZIP contains local study material.")
         if zip_file.testzip() is not None:
             raise ValueError("ZIP CRC verification failed.")
     print(f"Verified {ARCHIVE.name}: {len(members)} files, {ARCHIVE.stat().st_size:,} bytes")

@@ -4,17 +4,15 @@ Tabular Q-learning for a 24-hour household solar, battery, tariff and load-shedd
 
 The saved production models and results are already present. You can launch the dashboard **without retraining or rerunning evaluation**. For the methodology and actual figures, read [PROJECT_REPORT.md](docs/PROJECT_REPORT.md); for the current web architecture, see [NODE_DASHBOARD.md](docs/NODE_DASHBOARD.md).
 
-## Presentation and study materials
+## Documentation
 
-- [Final PowerPoint presentation with workflow diagram](output/presentation/Solar_Energy_Project_Flowchart.pptx)
-- [Final project report](docs/pdf/01_Final_Project_Report.pdf)
-- [Roman Urdu study guide](output/pdf/Solar_RL_Study_Guide.pdf)
-- [Slide-by-slide speaking script with pointing arrows](output/pdf/Solara_Slide_Script_With_Arrows.pdf)
-- [Complete dashboard screenshot guide in Roman Urdu](output/pdf/Solara_Dashboard_Complete_Guide_Roman_Urdu.pdf)
-- [Viva preparation guide](docs/pdf/03_Viva_Preparation_Guide.pdf)
-- [30-second animated project promo (English)](output/video/Solara_Animated_Promo_English.mp4)
+- [Technical report and evaluation results](docs/PROJECT_REPORT.md)
+- [System architecture](docs/ARCHITECTURE.md)
+- [Dashboard setup and API architecture](docs/NODE_DASHBOARD.md)
+- [System workflow diagram](docs/assets/system-workflow.png)
+- [Animated project demo](docs/assets/solara-demo.mp4)
 
-![The four dashboard views](output/pdf/Solara_Dashboard_Guide_Preview.jpg)
+![Solara dashboard overview](docs/assets/dashboard-overview.jpg)
 
 ## Folder structure
 
@@ -28,8 +26,8 @@ The saved production models and results are already present. You can launch the 
 | `web/` | Next.js/React dashboard and Node.js API gateway |
 | `dashboard/` | Original Streamlit reference app |
 | `tests/` | Automated checks |
-| `docs/` | Report, architecture, viva guide, demo script and submission checklist |
-| `scripts/` | Reproducible submission archive builder |
+| `docs/` | Technical report, architecture, setup documentation and project media |
+| `scripts/` | Development launcher and reproducible project archive builder |
 
 ## Node.js dashboard (new primary interface)
 
@@ -151,9 +149,9 @@ The sidebar chooses an actual date, classifies it using `data/split.json`, and s
 - **Live replay:** hour slider, previous/next, play/pause, three speeds, grid status and actual simulator energy flows. Playback stops at hour 23 and resets after a date or model change.
 - **Results:** actual 65-day baseline and three-seed Q-learning metrics, saved learning curves, and the fixed outage-penalty comparison. Missing artifacts show clear messages.
 
-## Submission package
+## Project archive
 
-`docs/SUBMISSION_CHECKLIST.md` lists the included files and remaining manual tasks. Rebuild and verify the ZIP after editing any included file:
+Build and verify a ZIP containing the application, trained models, results and technical documentation:
 
 ```powershell
 .\.venv\Scripts\python scripts\package_submission.py

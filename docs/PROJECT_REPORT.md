@@ -1,10 +1,5 @@
 # Solar + Battery Energy Manager with Load-Shedding Using Tabular Q-Learning
 
-**Student name:** [STUDENT NAME]  
-**Registration number:** [REGISTRATION NUMBER]  
-**Second student, if applicable:** [STUDENT NAME / REGISTRATION NUMBER]  
-**Course and institution:** [ADD YOUR VERIFIED DETAILS]
-
 ## Abstract
 
 This project simulates hourly electricity decisions for a household with solar generation, a battery, time-varying tariffs and grid outages. A manually implemented tabular Q-learning controller chooses whether to charge, discharge or idle. It is compared with a fixed rule-based baseline on 65 unseen days. On this synthetic dataset, the default outage-penalty-50 agent reduced mean daily grid cost from PKR 370.83 to PKR 267.95, while mean daily unmet load increased from 0.2611 to 0.5391 kWh. A separate three-setting experiment showed that penalty 200 achieved lower mean cost and unmet load than the baseline, but the three tested settings do not establish a formally optimal model.
